@@ -13,7 +13,7 @@ dependencies = [
 
 [project.scripts]
 functionplotter = "functionplotter:main"
-graph = "functionplotter.app:UserInterface"
+
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]

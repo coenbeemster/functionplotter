@@ -10,9 +10,22 @@ pg.setConfigOption("background", "w")
 pg.setConfigOption("foreground", "k")
 
 
+def main():
+    app = QtWidgets.QApplication(sys.argv)
+    ui = UserInterface()
+    ui.show()
+    sys.exit(app.exec())
+
+
 class UserInterface(QtWidgets.QMainWindow):
     def __init__(self):
         super().__init__()
+        central_widget = QtWidgets.QWidget()
+        self.setCentralWidget(central_widget)
+        hbox = QtWidgets.QHBoxLayout()
+        central_widget.setLayout(hbox)
+        vbox = QtWidgets.QVBoxLayout()
+        hbox.addLayout(vbox)
         self.plot_widget = pg.PlotWidget()
         self.setCentralWidget(self.plot_widget)
         self.plot()
@@ -25,7 +38,4 @@ class UserInterface(QtWidgets.QMainWindow):
 
 
 if __name__ == "__main__":
-    app = QtWidgets.QApplication(sys.argv)
-    ui = UserInterface()
-    ui.show()
-    sys.exit(app.exec())
+    main()
